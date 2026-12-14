@@ -16,15 +16,61 @@ Algorithm:
  
 Program:
 
-//type your code here
+```
 
+#include <stdio.h>
+
+int main()
+{
+    int n;
+
+    printf("Enter a number: ");
+    scanf("%d", &n);
+
+    switch(n)
+    {
+        case 5:
+            printf("seventy one");
+            break;
+        case 6:
+            printf("seventy two");
+            break;
+        case 7:
+            printf("seventy three");
+            break;
+        case 8:
+            printf("seventy four");
+            break;
+        case 9:
+            printf("seventy five");
+            break;
+        case 10:
+            printf("seventy six");
+            break;
+        case 11:
+            printf("seventy seven");
+            break;
+        case 12:
+            printf("seventy eight");
+            break;
+        case 13:
+            printf("seventy nine");
+            break;
+        default:
+            printf("Greater than 13");
+    }
+
+    return 0;
+}
+```
 
 
 
 Output:
 
 
-//paste your output here
+<img width="855" height="307" alt="image" src="https://github.com/user-attachments/assets/5cec0de6-a5ad-452d-b60e-975576d0993e" />
+
 
 
 
@@ -47,15 +93,44 @@ Algorithm:
  
 Program:
 
-//type your code here
+```
+
+#include <stdio.h>
+
+int main()
+{
+    char a[50];
+    int i, j, c;
+
+    printf("Enter a string: ");
+    scanf("%49s", a);
+
+    for(i = 0; i <= 9; i++)
+    {
+        c = 0;
+
+        for(j = 0; a[j] != '\0'; j++)
+        {
+            if(a[j] == i + '0')
+            {
+                c++;
+            }
+        }
+
+        printf("%d ", c);
+    }
+
+    return 0;
+}
+```
 
 
 
 
 Output:
 
+<img width="848" height="302" alt="image" src="https://github.com/user-attachments/assets/35962a3e-9e53-49b8-88ba-c2cb47ff2da9" />
 
-//paste your output here
 
 
 
@@ -84,7 +159,86 @@ Free the memory allocated for each string in s Free the memory allocated for s
  
 Program:
 
-//type your code here
+```
+
+#include <stdio.h>
+#include <string.h>
+
+void sort(char s[], int n)
+{
+    int i, j;
+    char temp;
+
+    for(i = 0; i < n - 1; i++)
+    {
+        for(j = i + 1; j < n; j++)
+        {
+            if(s[i] > s[j])
+            {
+                temp = s[i];
+                s[i] = s[j];
+                s[j] = temp;
+            }
+        }
+    }
+}
+
+int nextPermutation(char s[], int n)
+{
+    int i, j;
+    char temp;
+
+    i = n - 2;
+
+    while(i >= 0 && s[i] >= s[i + 1])
+        i--;
+
+    if(i < 0)
+        return 0;
+
+    j = n - 1;
+
+    while(s[j] <= s[i])
+        j--;
+
+    temp = s[i];
+    s[i] = s[j];
+    s[j] = temp;
+
+    for(j = n - 1, i = i + 1; i < j; i++, j--)
+    {
+        temp = s[i];
+        s[i] = s[j];
+        s[j] = temp;
+    }
+
+    return 1;
+}
+
+int main()
+{
+    char s[50];
+    int n;
+
+    printf("Enter a string: ");
+    scanf("%49s", s);
+
+    n = strlen(s);
+
+    sort(s, n);
+
+    printf("Permutations:\n");
+
+    do
+    {
+        printf("%s\n", s);
+    }
+    while(nextPermutation(s, n));
+
+    return 0;
+}
+```
+
 
 
 
@@ -92,7 +246,8 @@ Program:
 Output:
 
 
-//paste your output here
+<img width="855" height="402" alt="image" src="https://github.com/user-attachments/assets/be1425fe-ae29-4e60-a003-2ff31d101d8a" />
+
 
 
 
@@ -117,7 +272,46 @@ Algorithm:
  
 Program:
 
-//type your code here
+```
+
+#include <stdio.h>
+
+int main()
+{
+    int n, i, j, min, len;
+
+    printf("Enter the value of n: ");
+    scanf("%d", &n);
+
+    if(n <= 0)
+        return 0;
+
+    len = n * 2 - 1;
+
+    for(i = 0; i < len; i++)
+    {
+        for(j = 0; j < len; j++)
+        {
+            min = i;
+
+            if(j < min)
+                min = j;
+
+            if(len - 1 - i < min)
+                min = len - 1 - i;
+
+            if(len - 1 - j < min)
+                min = len - 1 - j;
+
+            printf("%d ", n - min);
+        }
+
+        printf("\n");
+    }
+
+    return 0;
+}
+```
 
 
 
@@ -125,7 +319,8 @@ Program:
 Output:
 
 
-//paste your output here
+<img width="852" height="353" alt="image" src="https://github.com/user-attachments/assets/8f574e0d-bb41-416d-8f07-7cb5059d53ed" />
+
 
 
 
@@ -156,7 +351,31 @@ o	Call the square() function and display the result.
 
 Program:
 
-//type your code here
+```
+
+#include <stdio.h>
+
+int square()
+{
+    int n;
+
+    printf("Enter a number: ");
+    scanf("%d", &n);
+
+    return n * n;
+}
+
+int main()
+{
+    int result;
+
+    result = square();
+
+    printf("Square of the number = %d", result);
+
+    return 0;
+}
+```
 
 
 
@@ -164,8 +383,7 @@ Program:
 Output:
 
 
-//paste your output here
-
+<img width="846" height="401" alt="image" src="https://github.com/user-attachments/assets/d4d3b37c-ece5-43ef-a5b2-d155bbd05c47" />
 
 
 
@@ -173,7 +391,6 @@ Output:
 
 Result:
 Thus, the program is verified successfully
-
 
 
 
