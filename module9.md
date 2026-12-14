@@ -12,12 +12,47 @@ Algorithm:
 7.	Use the display function to visualize the stack's contents
  
 Program:
+```
 
-//type your code here
+#include <stdio.h>
+#define SIZE 5
 
+int stack[SIZE], top = -1;
+
+void display()
+{
+    int i;
+
+    if(top == -1)
+    {
+        printf("Stack is empty");
+    }
+    else
+    {
+        printf("Stack elements are:\n");
+
+        for(i = top; i >= 0; i--)
+        {
+            printf("%d\n", stack[i]);
+        }
+    }
+}
+
+int main()
+{
+    stack[++top] = 10;
+    stack[++top] = 20;
+    stack[++top] = 30;
+
+    display();
+
+    return 0;
+}
+```
 Output:
 
-//paste your output here
+<img width="852" height="381" alt="image" src="https://github.com/user-attachments/assets/8c454729-8bfa-44bb-ad95-e9cbb015b1d1" />
+
 
 
 
@@ -36,12 +71,57 @@ Algorithm:
  
 Program:
 
-//type your code here
+```
+#include <stdio.h>
+#define SIZE 100
+
+float stack[SIZE];
+int top=-1;
+
+void push(float x)
+{
+    if(top==SIZE-1)
+    {
+        printf("Stack Overflow\n");
+    }
+    else
+    {
+        top++;
+        stack[top]=x;
+        printf("%.2f pushed into stack\n",x);
+    }
+}
+
+int main()
+{
+    int n,i;
+    float x;
+
+    printf("Enter number of elements: ");
+    scanf("%d",&n);
+
+    for(i=0;i<n;i++)
+    {
+        printf("Enter element: ");
+        scanf("%f",&x);
+        push(x);
+    }
+
+    printf("Stack elements are:\n");
+
+    for(i=top;i>=0;i--)
+    {
+        printf("%.2f\n",stack[i]);
+    }
+
+    return 0;
+}
+```
+
 
 Output:
 
-//paste your output here
-
+<img width="1821" height="666" alt="image" src="https://github.com/user-attachments/assets/2744ed0c-ba3d-4e8b-b8d8-ab9e346a4b1c" />
 
 
 
@@ -62,11 +142,58 @@ Algorithm:
  
 Program:
 
-//type your code here
+```
+
+#include <stdio.h>
+#define SIZE 5
+
+float stack[SIZE];
+int top = -1;
+
+void push(float value)
+{
+    if(top == SIZE - 1)
+    {
+        printf("Stack Overflow\n");
+    }
+    else
+    {
+        top++;
+        stack[top] = value;
+        printf("Element pushed successfully\n");
+    }
+}
+
+void display()
+{
+    int i;
+
+    for(i = top; i >= 0; i--)
+    {
+        printf("%.2f\n", stack[i]);
+    }
+}
+
+int main()
+{
+    float value;
+
+    printf("Enter an element: ");
+    scanf("%f", &value);
+
+    push(value);
+
+    printf("Stack elements:\n");
+    display();
+
+    return 0;
+}
+```
 
 Output:
 
-//paste your output here
+<img width="852" height="377" alt="image" src="https://github.com/user-attachments/assets/05bb2b47-12ae-4e85-9ff7-20e94451277b" />
+
 
 
 Result:
@@ -86,11 +213,64 @@ Algorithm:
 
 Program:
 
-//type your code here
+```
+
+#include <stdio.h>
+#define SIZE 5
+
+float queue[SIZE];
+int front = -1, rear = -1;
+
+void enqueue(float value)
+{
+    if(rear == SIZE - 1)
+    {
+        printf("Queue Overflow\n");
+    }
+    else
+    {
+        if(front == -1)
+            front = 0;
+
+        rear++;
+        queue[rear] = value;
+
+        printf("Element inserted successfully\n");
+    }
+}
+
+void display()
+{
+    int i;
+
+    printf("Queue elements are:\n");
+
+    for(i = front; i <= rear; i++)
+    {
+        printf("%.2f\n", queue[i]);
+    }
+}
+
+int main()
+{
+    float value;
+
+    printf("Enter an element: ");
+    scanf("%f", &value);
+
+    enqueue(value);
+
+    display();
+
+    return 0;
+}
+
+```
 
 Output:
 
-//paste your output here
+<img width="848" height="327" alt="image" src="https://github.com/user-attachments/assets/2b16753b-157b-420d-8e5f-1514d9825447" />
+
 
 Result:
 Thus, the program to insert elements in queue using array is verified successfully.
@@ -121,11 +301,89 @@ o	After deletion, check if the front pointer has passed the rear pointer (front 
 
 Program:
 
-//type your code here
+```
+
+#include <stdio.h>
+#define SIZE 5
+
+int queue[SIZE];
+int front = -1, rear = -1;
+
+void enqueue(int value)
+{
+    if(rear == SIZE - 1)
+    {
+        printf("Queue is full\n");
+    }
+    else
+    {
+        if(front == -1)
+            front = 0;
+
+        queue[++rear] = value;
+    }
+}
+
+void delete()
+{
+    if(front == -1)
+    {
+        printf("Queue is empty\n");
+    }
+    else
+    {
+        printf("Deleted element: %d\n", queue[front]);
+
+        front++;
+
+        if(front > rear)
+        {
+            front = rear = -1;
+        }
+    }
+}
+
+void display()
+{
+    int i;
+
+    if(front == -1)
+    {
+        printf("Queue is empty\n");
+    }
+    else
+    {
+        printf("Queue elements are:\n");
+
+        for(i = front; i <= rear; i++)
+        {
+            printf("%d\n", queue[i]);
+        }
+    }
+}
+
+int main()
+{
+    enqueue(10);
+    enqueue(20);
+    enqueue(30);
+
+    printf("Before deletion:\n");
+    display();
+
+    delete();
+
+    printf("After deletion:\n");
+    display();
+
+    return 0;
+}
+```
 
 Output:
 
-//paste your output here
+<img width="842" height="402" alt="image" src="https://github.com/user-attachments/assets/41d12e44-6456-4708-addd-dfb984859e55" />
+
 
 
 Result:
